@@ -8,6 +8,14 @@ Projeto de portfólio backend em Java e Spring Boot que centraliza produtos, est
 
 **Tecnologias principais:** Java 17 · Spring Boot · PostgreSQL · Spring Security/JWT · Docker · JUnit · Testcontainers · React · TypeScript
 
+## Apresentação do StockSync
+
+[<img src="docs/media/StockSync-apresentacao-capa.jpg" alt="Assistir à apresentação do StockSync (1min07s)" width="720">](https://cdn.jsdelivr.net/gh/ErikFerreira1/StockSync@main/docs/media/StockSync-apresentacao.mp4)
+
+**[▶ Assistir à apresentação (1min07s)](https://cdn.jsdelivr.net/gh/ErikFerreira1/StockSync@main/docs/media/StockSync-apresentacao.mp4)** · [MP4 no repositório](docs/media/StockSync-apresentacao.mp4)
+
+Veja o cadastro de um produto, a publicação no Mercado Livre com uma conta de teste e como o backend aciona a sincronização após a confirmação da transação.
+
 ## O que você pode fazer na interface
 
 | Tela | O que você pode fazer |
@@ -32,13 +40,9 @@ Por exemplo: uma saída de duas unidades reduz o saldo de `12` para `10` e atual
 
 **[Abrir a versão web do StockSync](https://18.227.102.237/)**
 
-[![Assistir ao vídeo do StockSync com publicação no Mercado Livre](docs/media/StockSync-tour-capa.png)](https://18.227.102.237/media/StockSync-tour.mp4)
+[Assista à apresentação do StockSync](#apresentação-do-stocksync) para ver uma publicação no Mercado Livre em uma conta de teste. Na demo pública, o Mercado Livre é simulado para permitir testes sem conectar uma conta ou criar anúncios na plataforma.
 
-[Assistir ao vídeo de demonstração em 1080p (1min24s)](https://18.227.102.237/media/StockSync-tour.mp4). O tour mostra cadastro de produtos, publicação no Mercado Livre com uma conta de teste, venda simulada, importação de pedidos, estoque sincronizado, pagamentos e cancelamento. O bloco técnico apresenta o fluxo após o commit da transação, código do listener e resultados verificados de testes e CI. O [arquivo MP4](docs/media/StockSync-tour.mp4) também está disponível no repositório.
-
-[Assistir à versão quadrada para LinkedIn (42s)](https://18.227.102.237/media/StockSync-LinkedIn.mp4). A edição curta concentra venda simulada, importação e atualização do estoque. O [MP4 quadrado](docs/media/StockSync-LinkedIn.mp4) está disponível para download.
-
-A cena de publicação utiliza o ambiente integrado à API oficial, com autorização OAuth do vendedor. Na demo pública, o Mercado Livre é simulado para permitir testes sem conectar uma conta ou criar anúncios na plataforma.
+[Versão curta para LinkedIn (42s)](docs/media/StockSync-LinkedIn.mp4).
 
 Entre com o usuário `demo` e a senha `stocksync-demo`. Siga o [roteiro pela interface](#demonstração-rápida-pela-interface) para ver como uma venda simulada altera o estoque e o anúncio vinculado.
 
