@@ -1,5 +1,7 @@
 package com.erikferreira.stocksync.service;
 
+import com.erikferreira.stocksync.service.validation.PageableSortValidator;
+
 import com.erikferreira.stocksync.dto.syncEvent.SyncEventInsertDTO;
 import com.erikferreira.stocksync.dto.syncEvent.SyncEventResponseDTO;
 import com.erikferreira.stocksync.dto.syncEvent.SyncEventFilterDTO;
@@ -35,6 +37,7 @@ public class SyncEventService {
 
     @Transactional(readOnly = true)
     public Page<SyncEventResponseDTO> search(@Valid SyncEventFilterDTO filter, Pageable pageable) {
+        PageableSortValidator.validate(pageable, PageableSortValidator.Resource.SYNC_EVENT);
         return repository.findAll((root, query, builder) -> {
             var conditions = new ArrayList<Predicate>();
             if (filter.status() != null) conditions.add(builder.equal(root.get("status"), filter.status()));
@@ -53,11 +56,13 @@ public class SyncEventService {
 
     @Transactional(readOnly = true)
     public Page<SyncEventResponseDTO> findHistoryByProduct(Long productId, Pageable pageable) {
+        PageableSortValidator.validate(pageable, PageableSortValidator.Resource.SYNC_EVENT);
         return repository.findByProductIdOrderByTimestampDesc(productId, pageable).map(this::toResponseDTO);
     }
 
     @Transactional(readOnly = true)
     public Page<SyncEventResponseDTO> findFailedEvents(Pageable pageable) {
+        PageableSortValidator.validate(pageable, PageableSortValidator.Resource.SYNC_EVENT);
         return repository.findByStatus(SyncStatus.FAILURE, pageable).map(this::toResponseDTO);
     }
     @Transactional

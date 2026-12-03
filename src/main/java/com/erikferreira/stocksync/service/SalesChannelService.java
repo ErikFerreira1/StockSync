@@ -1,5 +1,7 @@
 package com.erikferreira.stocksync.service;
 
+import com.erikferreira.stocksync.service.validation.PageableSortValidator;
+
 
 import com.erikferreira.stocksync.dto.salesChannel.SalesChannelResponseDTO;
 import com.erikferreira.stocksync.dto.salesChannel.SalesChannelRequestDTO;
@@ -25,6 +27,7 @@ public class SalesChannelService {
 
     @Transactional(readOnly = true)
     public Page<SalesChannelResponseDTO> findAllPaged(Pageable pageable) {
+        PageableSortValidator.validate(pageable, PageableSortValidator.Resource.SALES_CHANNEL);
         Page<SalesChannel> list = repository.findAll(pageable);
 
         return list.map(this::toResponseDTO);

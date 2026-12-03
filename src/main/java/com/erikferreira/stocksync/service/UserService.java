@@ -1,5 +1,7 @@
 package com.erikferreira.stocksync.service;
 
+import com.erikferreira.stocksync.service.validation.PageableSortValidator;
+
 import com.erikferreira.stocksync.dto.user.PasswordChangeDTO;
 import com.erikferreira.stocksync.dto.user.UserInsertDTO;
 import com.erikferreira.stocksync.dto.user.UserResponseDTO;
@@ -29,6 +31,7 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public Page<UserResponseDTO> findAllPaged(Pageable pageable) {
+        PageableSortValidator.validate(pageable, PageableSortValidator.Resource.USER);
        Page<User> list = userRepository.findAll(pageable);
 
        return list.map(this::toResponse);

@@ -1,5 +1,7 @@
 package com.erikferreira.stocksync.service;
 
+import com.erikferreira.stocksync.service.validation.PageableSortValidator;
+
 import com.erikferreira.stocksync.dto.marketplaceListing.MarketplaceListingInsertDTO;
 import com.erikferreira.stocksync.dto.marketplaceListing.MarketplaceListingResponseDTO;
 import com.erikferreira.stocksync.entity.MarketplaceListing;
@@ -36,6 +38,7 @@ public class MarketplaceListingService {
 
     @Transactional(readOnly = true)
     public Page<MarketplaceListingResponseDTO> findAllPaged(Pageable pageable) {
+        PageableSortValidator.validate(pageable, PageableSortValidator.Resource.MARKETPLACE_LISTING);
         Page<MarketplaceListing> marketplaceListings = repository.findAll(pageable);
 
         return marketplaceListings.map(this::toResponse);

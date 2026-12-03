@@ -1,5 +1,7 @@
 package com.erikferreira.stocksync.service;
 
+import com.erikferreira.stocksync.service.validation.PageableSortValidator;
+
 import com.erikferreira.stocksync.dto.inventory.AdjustStockDTO;
 import com.erikferreira.stocksync.dto.inventory.StockRequestDTO;
 import com.erikferreira.stocksync.dto.stockMovement.StockMovementInsertDTO;
@@ -54,6 +56,7 @@ public class StockMovementService {
 
     @Transactional(readOnly = true)
     public Page<StockMovementResponseDTO> findHistoryByProduct(Long productId, Pageable pageable) {
+        PageableSortValidator.validate(pageable, PageableSortValidator.Resource.STOCK_MOVEMENT);
         return repository.findByProductId(productId, pageable)
                 .map(this::toResponseDTO);
     }
